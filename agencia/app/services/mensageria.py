@@ -12,10 +12,9 @@ EXCHANGE = "iceibank.eventos"
 EXCHANGE_MORTAS = "iceibank.mortas"
 FILA_MORTAS = "fila-mortas"
 
-if not URL_RABBITMQ:
-    raise SystemExit(
-        "Defina a variável de ambiente RABBITMQ_URL com a URL AMQP da sua instância CloudAMQP antes de iniciar."
-    )
+# Desde o Sprint 4 a transferência padrão é o 2PC e o RabbitMQ é opcional: sem
+# RABBITMQ_URL, a agência sobe sem consumidor e o modo "mensageria" responde 503.
+HABILITADA = bool(URL_RABBITMQ)
 
 # Conexões pika não são thread-safe: o publicador usa a sua, protegida por lock
 # (as rotas síncronas do FastAPI rodam num pool de threads), e o consumidor a sua.

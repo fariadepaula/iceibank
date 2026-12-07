@@ -13,3 +13,8 @@ frontend/dist/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Sprint 4
+.env
+agencia/data/
+serverless/build/

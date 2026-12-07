@@ -1,8 +1,7 @@
 import json
 from datetime import datetime, timezone
-from pathlib import Path
 
-DATA_DIR = Path(__file__).resolve().parent.parent.parent / "data"
+from app.config import DATA_DIR
 
 
 class RegistroEventos:

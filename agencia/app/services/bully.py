@@ -4,6 +4,7 @@ import time
 import requests
 
 from app import config
+from app.services import interno
 
 TIMEOUT_S = 1  # mesmo valor do roteiro (TIMEOUT_MS = 1000)
 
@@ -36,9 +37,9 @@ class ServicoBully:
             for agencia in self._agencias_com_id_maior():
                 try:
                     vetor_envio = self.relogio.ao_enviar()
-                    resposta = requests.post(
+                    resposta = interno.post(
                         f"{agencia['url']}/bully/eleicao",
-                        json={"origemId": self.id_agencia, "vetorEnvio": vetor_envio},
+                        {"origemId": self.id_agencia, "vetorEnvio": vetor_envio},
                         timeout=TIMEOUT_S,
                     )
                     resposta.raise_for_status()
@@ -65,9 +66,9 @@ class ServicoBully:
                 continue
             try:
                 vetor_envio = self.relogio.ao_enviar()
-                requests.post(
+                interno.post(
                     f"{agencia['url']}/bully/coordenador",
-                    json={"liderId": self.id_agencia, "vetorEnvio": vetor_envio},
+                    {"liderId": self.id_agencia, "vetorEnvio": vetor_envio},
                     timeout=TIMEOUT_S,
                 )
             except requests.exceptions.RequestException:
@@ -81,9 +82,16 @@ class ServicoBully:
         threading.Thread(target=self.iniciar_eleicao, daemon=True).start()
 
     def receber_coordenador(self, lider_id: int, vetor_recebido: list[int]) -> None:
+        vetor = self.relogio.ao_receber(vetor_recebido)
+        # Regra do Bully: uma líder com id MENOR que o meu não vale. Acontece
+        # quando uma agência sobe antes das outras e se autoproclama líder, e o
+        # anúncio chega depois de eu já ter assumido. Em vez de aceitar, disputo.
+        if lider_id < self.id_agencia:
+            self.registro.registrar("LIDER_MENOR_REJEITADO", vetor, {"liderId": lider_id, "agencia": self.id_agencia})
+            threading.Thread(target=self.iniciar_eleicao, daemon=True).start()
+            return
         with self._lock:
             self._lider_atual = lider_id
-        vetor = self.relogio.ao_receber(vetor_recebido)
         self.registro.registrar("LIDER_ANUNCIADO", vetor, {"liderId": lider_id, "agencia": self.id_agencia})
 
     def obter_lider_atual(self):
@@ -96,7 +104,20 @@ class ServicoBully:
             self.iniciar_eleicao()
             return
         if lider == self.id_agencia:
-            return  # eu sou a líder, nada a verificar
+            # Uma líder também pode estar errada: se ela se declarou durante uma
+            # falha de rede, as agências de ID maior continuam no ar e se acham
+            # líderes também (no teste do Sprint 4, as 3 ficaram assim por mais
+            # de um minuto). Se alguma de ID maior responde, a eleição devolve
+            # a liderança a ela.
+            for agencia in self._agencias_com_id_maior():
+                try:
+                    requests.get(f"{agencia['url']}/bully/lider", timeout=TIMEOUT_S).raise_for_status()
+                except requests.exceptions.RequestException:
+                    continue
+                self.registro.registrar("LIDER_MAIOR_DETECTADA", self.relogio.evento_local(), {"maior": agencia["id"], "agencia": self.id_agencia})
+                self.iniciar_eleicao()
+                return
+            return
 
         lider_info = next(a for a in config.AGENCIAS if a["id"] == lider)
         try:

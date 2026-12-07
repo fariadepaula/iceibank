@@ -3,3 +3,4 @@ uvicorn[standard]
 pyjwt
 pika
 requests
+boto3

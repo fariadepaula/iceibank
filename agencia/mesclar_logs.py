@@ -1,10 +1,8 @@
 import json
 from itertools import combinations
-from pathlib import Path
 
+from app.config import DATA_DIR as PASTA_DADOS
 from app.services.vector_clock import comparar
-
-PASTA_DADOS = Path(__file__).resolve().parent / "data"
 
 
 def carregar_eventos() -> list[dict]:
