@@ -245,7 +245,8 @@ iceibank/
 - [`RESPOSTAS.md`](./RESPOSTAS.md): respostas às questões de cada sprint e os registros dos testes.
 - [`CONTEXT.md`](./CONTEXT.md): glossário do domínio.
 - [`docs/adr/`](./docs/adr/): decisões de design.
-- Vídeos: [Sprint 1](./videos/sprint1-apresentacao.mp4), [Sprint 2](./videos/sprint2-apresentacao.mp4) e [Sprint 4](./videos/sprint4-apresentacao.mp4). A Sprint 3 tem [slides](./docs/sprint3-apresentacao.pdf).
+- Vídeos: [Sprint 1](./videos/sprint1-apresentacao.mp4), [Sprint 2](./videos/sprint2-apresentacao.mp4) e [Sprint 4](./videos/sprint4-apresentacao.mp4).
+- Slides: [Sprint 3](./docs/sprint3-apresentacao.pdf) e [Sprint 4](./docs/sprint4-apresentacao.pdf).
 - Prints: [`evidencias/`](./evidencias/), separados por sprint.
 
 ## Perguntas frequentes
