@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="120" viewBox="0 0 460 120" role="img" aria-label="ICEIBank">
+  <g fill="#2f7fc1">
+    <path d="M60 14 L104 36 L104 44 L16 44 L16 36 Z"/>
+    <rect x="22" y="50" width="12" height="38" rx="2"/>
+    <rect x="44" y="50" width="12" height="38" rx="2"/>
+    <rect x="64" y="50" width="12" height="38" rx="2"/>
+    <rect x="86" y="50" width="12" height="38" rx="2"/>
+    <rect x="12" y="94" width="96" height="10" rx="2"/>
+  </g>
+  <text x="130" y="88" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="72" font-weight="800" fill="#2f7fc1">ICEI<tspan fill="#8b949e" font-weight="600">Bank</tspan></text>
+</svg>
