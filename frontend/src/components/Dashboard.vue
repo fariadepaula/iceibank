@@ -113,7 +113,7 @@ onMounted(carregarSaldo);
         <input v-model="valor" type="number" min="0.01" step="0.01" inputmode="decimal" required />
       </label>
       <p v-if="aba === 'transferencia'" class="dica">
-        Para conta de outra agência, o crédito chega pela fila e pode levar alguns instantes.
+        A transferência só acontece se as duas agências confirmarem. Se não, nada é debitado.
       </p>
       <button type="submit" class="botao-primario" :disabled="enviando">
         {{ enviando ? "Enviando..." : rotuloBotao }}
